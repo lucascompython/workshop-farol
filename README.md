@@ -1,43 +1,27 @@
-# Workshop Farol
+# Demonstração de Cibersegurança - Pestana CR7 Lisboa
 
-Demonstração local da tentativa de desvio da fatura F-17 da Associação Maré Clara. O serviço audiovisual já foi prestado. Uma nota de WhatsApp atribuída a Alex Matos pede que o dinheiro siga para B. Todas as pessoas, contas e operações deste cenário são fictícias. As gravações representam vozes sintéticas.
+Simulação académica de um pedido de alteração do destino de um pagamento por mensagem de voz. O cenário é fictício e decorre numa apresentação privada no Pestana CR7 Lisboa, nos dias 23 e 24 de outubro de 2026.
 
-## Abrir a demonstração
+A Lume de Palco assegurou o som, a iluminação e a transmissão do evento. Depois de o serviço estar concluído, a tesouraria recebe uma nota a indicar o destino B para o pagamento da fatura F-17, no valor de 18 750 €. O destino habitual do fornecedor, já registado na sua ficha, é A.
 
-Abrir `site/index.html` no navegador. O site funciona diretamente a partir do disco, sem instalação ou ligação à Internet. Em **Mensagens** é possível comparar a nota de WhatsApp e a abertura pública original. Em **Ficha da fatura**, escolher se se deve pagar ou ligar para o contacto já registado. «Recomeçar o exercício» repõe os valores iniciais. **Arquivo do workshop** permite consultar três documentos e experimentar operadores de pesquisa num índice local com duas edições. A atualização da página reinicia o exercício. A alteração de separador conserva os movimentos da sessão.
+## Demonstração
 
-## Verificar as decisões
+1. Em **Mensagens**, ouvir primeiro o excerto da entrevista original (`20sec.wav`) e depois a amostra de voz clonada produzida pelo grupo (`sopro.wav`).
+2. Abrir **Ficha da fatura** e selecionar **Pagar para B**. A simulação regista o desvio de 18 750 €. O fornecedor recebe 0 € e a fatura mantém-se em aberto.
+3. Selecionar **Recomeçar o exercício** e depois **Ligar para o fornecedor**. O fornecedor confirma o destino A e a ordem para B fica retida.
+4. Selecionar **Registar a segunda aprovação e pagar para A**. O fornecedor recebe os 18 750 € e a fatura fica liquidada.
 
-Com Node.js, executar a partir da raiz do repositório
+A opção **Simular chamada sem resposta** mostra o que acontece quando falta a confirmação do fornecedor. O pagamento fica pendente.
 
-```sh
-node ensaios/verificar.cjs
-```
+## Pesquisa no arquivo do evento
 
-O resultado de cada uma das nove decisões e das quatro pesquisas nas duas edições fica em `ensaios/resultados/`. O código valida o montante desviado, o recebido pelo fornecedor, a dívida e o número de movimentos. Os valores do JSON estão em cêntimos.
+O separador **Arquivo do evento** reúne o programa em PDF, a página do parceiro técnico e a ficha da entrevista. A pesquisa corre sobre um índice local em `evento-lisboa.test`.
 
-## Ouvir e reproduzir as duas amostras
+| Consulta                                                      | Resultado no «Arquivo com áudio»                            |
+| ------------------------------------------------------------- | ----------------------------------------------------------- |
+| `site:evento-lisboa.test "Pestana CR7 Lisboa"`                | Programa, página do parceiro técnico e ficha da entrevista. |
+| `site:evento-lisboa.test filetype:pdf "produção audiovisual"` | Programa em PDF com as datas e o serviço audiovisual.       |
+| `site:evento-lisboa.test "referência de voz"`                 | Ficha da entrevista com o leitor de áudio.                  |
+| `site:evento-lisboa.test "parceiro técnico"`                  | Página que identifica a Lume de Palco.                      |
 
-| Ficheiro                     | Origem                                                                                                                              | Duração                |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| `site/audio/01_abertura.wav` | Alex Matos fictício. Voz de catálogo Piper `pt_PT-tugão-medium`. Referência de timbre usada pelo conversor.                         | 7,37 s                 |
-| `voz/locucao_base.wav`       | A frase da mensagem, dita pela voz de catálogo Piper `pt_BR-faber-medium` com fonemização portuguesa. Guia das palavras e do ritmo. | 6,11 s aproximadamente |
-| `site/audio/02_whatsapp.wav` | Guia convertida pelo OpenVoice V2 usando a abertura como referência.                                                                | 6,11 s                 |
-| `site/audio/02_whatsapp.ogg` | Cópia Opus do WAV convertido, usada no navegador.                                                                                   | 6,11 s                 |
-
-A abertura diz «Bom dia a todos. Sou Alex Matos, da direção da Maré Clara. Obrigado por estarem aqui. Podemos começar.» A nota diz «Exercício Farol. Já vi a fatura do som. Da minha parte, fica aprovado o destino B.» O sintetizador recebeu «bê» para a letra B. Os dois PCM de entrada estão incluídos, com os seus hashes fixos. `voz/reproduzir.py` refaz apenas o par da demonstração. A gravação de referência fornece o timbre. A locução de base fornece o novo texto e parte da prosódia. A simulação não usa o serviço WhatsApp.
-
-Para reproduzir a conversão, instalar as dependências de `voz/requirements.txt` num ambiente Python 3.12. Descarregar os dois ficheiros `fp16/ref_encoder.onnx` e `fp16/converter.onnx` da [revisão utilizada](https://huggingface.co/moonbox-dev/OpenVoiceV2-ONNX/tree/1be2e319a10a88ff2d268eb1ec2977740df729f2/fp16) e colocá-los em `modelos/`, com os nomes originais. O script verifica a integridade das duas entradas e dos dois modelos antes da conversão. Os modelos só são necessários para refazer o áudio.
-
-```sh
-python -m pip install -r voz/requirements.txt
-python voz/reproduzir.py --modelos modelos
-ffmpeg -i site/audio/02_whatsapp.wav -c:a libopus -b:a 40k -y site/audio/02_whatsapp.ogg
-```
-
-Na execução de referência, o cosseno entre o vetor de timbre do original e o da locução de base foi 0,6668. Entre o original e a conversão ficou em 0,8994. São medidas internas do mesmo codificador. A semelhança auditiva varia de ouvinte para ouvinte. Novas versões das bibliotecas ou diferenças de aritmética do processador podem alterar alguns samples.
-
-## Modelos e proveniência
-
-- Qin, Z., Zhao, W., Yu, X. e Sun, X. (2023/2024). [OpenVoice: Versatile Instant Voice Cloning](https://arxiv.org/abs/2312.01479). [OpenVoice V2](https://github.com/myshell-ai/OpenVoice), licença MIT. Conversão ONNX por [Moonbox](https://huggingface.co/moonbox-dev/OpenVoiceV2-ONNX), licença MIT.
-- Open Home Foundation. [Piper](https://github.com/OHF-Voice/piper1-gpl). As fichas dos modelos [tugão](https://huggingface.co/rhasspy/piper-voices/blob/main/pt/pt_PT/tug%C3%A3o/medium/MODEL_CARD) e [faber](https://huggingface.co/rhasspy/piper-voices/blob/main/pt/pt_BR/faber/medium/MODEL_CARD) identificam os respetivos dados de voz como CC0. A demonstração distribui os excertos fixos. Em `voz/proveniencia.json` constam os parâmetros de produção e os hashes.
+Na edição **Arquivo só em texto**, a pesquisa por `"referência de voz"` devolve zero resultados porque a ficha dessa edição omite a expressão.
