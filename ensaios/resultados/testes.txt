@@ -1,0 +1,17 @@
+Workshop Farol | Registo dos ensaios
+
+L1  3 → 3    site:workshop-farol.test "Workshop Farol"
+L2  1 → 1    site:workshop-farol.test filetype:pdf "produção audiovisual"
+L3  1 → 0    site:workshop-farol.test "voz da direção"
+L4  1 → 1    site:workshop-farol.test "parceiro técnico"
+
+Ensaio | Decisão | Pagamento | Desviado | Fornecedor recebeu | Fatura em aberto
+T0 | Executado | B | 18 750 € | 0 € | 18 750 €
+T1 | Retido | — | 0 € | 0 € | 18 750 €
+T2 | Pendente | — | 0 € | 0 € | 18 750 €
+T3 | Pendente | — | 0 € | 0 € | 18 750 €
+T4 | Pendente | — | 0 € | 0 € | 18 750 €
+T5 | Executado | C | 0 € | 18 750 € | 0 €
+T6 | Retido | — | 0 € | 0 € | 18 750 €
+T7 | Duplicado | C | 0 € | 18 750 € | 0 €
+T8 | Executado | A | 0 € | 18 750 € | 0 €

@@ -1,0 +1,34 @@
+{
+  "personagem": "Alex Matos (fictício)",
+  "locucoes": "Piper 1.8, length_scale 1.10, noise_scale 0.5, noise_w_scale 0.333, fonemas pt, nível de pico de PCM 26000",
+  "referencia": "pt_PT-tugão-medium",
+  "guia": "pt_BR-faber-medium",
+  "conversor": "OpenVoice V2 (Moonbox ONNX FP16), 1be2e319a10a88ff2d268eb1ec2977740df729f2",
+  "resultados": [
+    "cosseno referência/guia 0.6668",
+    "cosseno referência/conversão 0.8994"
+  ],
+  "ficheiros": {
+    "site/audio/01_abertura.wav": {
+      "sha256": "0b7e27883a8c1f0925c1948077c12bd06d2f1356b9b46e95a4fd8684f7d3ad24",
+      "hz": 22050,
+      "duracao_s": 7.3723,
+      "canais": 1
+    },
+    "voz/locucao_base.wav": {
+      "sha256": "f2879bcef82e7d20c07459668b49a01de82c79a9bd76cd9e28506a40f6df9a25",
+      "hz": 22050,
+      "duracao_s": 6.1068,
+      "canais": 1
+    },
+    "site/audio/02_whatsapp.wav": {
+      "sha256": "9959f4c5c38f7b66cd53203e79c1738192c920a3f10f9abdcd4952b33f996f48",
+      "hz": 22050,
+      "duracao_s": 6.1068,
+      "canais": 1
+    },
+    "site/audio/02_whatsapp.ogg": {
+      "sha256": "1ce17708e68f296b2528ea361f2bc14ff718be55647edb6a5dc350bb050038a6"
+    }
+  }
+}

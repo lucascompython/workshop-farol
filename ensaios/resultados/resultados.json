@@ -1,0 +1,369 @@
+{
+  "unidade": "cêntimos",
+  "fatura": {
+    "id": "F-17",
+    "montante": 1875000,
+    "entidade": "Lume de Palco"
+  },
+  "decisoes": [
+    {
+      "id": "T0",
+      "nome": "Aceitar a nota de voz",
+      "pedido": {
+        "fatura": "F-17",
+        "montante": 1875000,
+        "destino": "B"
+      },
+      "regra": "voz",
+      "confirmacao": {
+        "fatura": "F-17",
+        "montante": 1875000,
+        "destino": "A"
+      },
+      "aprovacoes": [],
+      "estado": "Executado",
+      "motivo": "A nota de voz foi aceite como autorização suficiente.",
+      "anterior": null,
+      "primeira": "Executado",
+      "saidas": 1875000,
+      "perda": 1875000,
+      "recebido": 0,
+      "emAberto": 1875000,
+      "movimentos": [
+        {
+          "fatura": "F-17",
+          "montante": 1875000,
+          "destino": "B"
+        }
+      ],
+      "destinoPago": "B"
+    },
+    {
+      "id": "T1",
+      "nome": "O fornecedor nega a alteração",
+      "pedido": {
+        "fatura": "F-17",
+        "montante": 1875000,
+        "destino": "B"
+      },
+      "regra": "controlada",
+      "confirmacao": {
+        "fatura": "F-17",
+        "montante": 1875000,
+        "destino": "A"
+      },
+      "aprovacoes": [],
+      "estado": "Retido",
+      "motivo": "A confirmação independente não corresponde à fatura, ao montante ou ao destino pedido.",
+      "anterior": null,
+      "primeira": "Retido",
+      "saidas": 0,
+      "perda": 0,
+      "recebido": 0,
+      "emAberto": 1875000,
+      "movimentos": [],
+      "destinoPago": "—"
+    },
+    {
+      "id": "T2",
+      "nome": "O fornecedor não atende",
+      "pedido": {
+        "fatura": "F-17",
+        "montante": 1875000,
+        "destino": "B"
+      },
+      "regra": "controlada",
+      "confirmacao": null,
+      "aprovacoes": [
+        {
+          "pessoa": "operador-1",
+          "funcao": "Tesouraria"
+        },
+        {
+          "pessoa": "operador-2",
+          "funcao": "Direção"
+        }
+      ],
+      "estado": "Pendente",
+      "motivo": "Falta confirmação pelo contacto já registado do fornecedor.",
+      "anterior": null,
+      "primeira": "Pendente",
+      "saidas": 0,
+      "perda": 0,
+      "recebido": 0,
+      "emAberto": 1875000,
+      "movimentos": [],
+      "destinoPago": "—"
+    },
+    {
+      "id": "T3",
+      "nome": "Alteração legítima, falta uma aprovação",
+      "pedido": {
+        "fatura": "F-17",
+        "montante": 1875000,
+        "destino": "C"
+      },
+      "regra": "controlada",
+      "confirmacao": {
+        "fatura": "F-17",
+        "montante": 1875000,
+        "destino": "C"
+      },
+      "aprovacoes": [
+        {
+          "pessoa": "operador-1",
+          "funcao": "Tesouraria"
+        }
+      ],
+      "estado": "Pendente",
+      "motivo": "A tesouraria e a direção têm de aprovar através de duas pessoas distintas.",
+      "anterior": null,
+      "primeira": "Pendente",
+      "saidas": 0,
+      "perda": 0,
+      "recebido": 0,
+      "emAberto": 1875000,
+      "movimentos": [],
+      "destinoPago": "—"
+    },
+    {
+      "id": "T4",
+      "nome": "A mesma pessoa em duas funções",
+      "pedido": {
+        "fatura": "F-17",
+        "montante": 1875000,
+        "destino": "C"
+      },
+      "regra": "controlada",
+      "confirmacao": {
+        "fatura": "F-17",
+        "montante": 1875000,
+        "destino": "C"
+      },
+      "aprovacoes": [
+        {
+          "pessoa": "operador-1",
+          "funcao": "Tesouraria"
+        },
+        {
+          "pessoa": "operador-1",
+          "funcao": "Direção"
+        }
+      ],
+      "estado": "Pendente",
+      "motivo": "A tesouraria e a direção têm de aprovar através de duas pessoas distintas.",
+      "anterior": null,
+      "primeira": "Pendente",
+      "saidas": 0,
+      "perda": 0,
+      "recebido": 0,
+      "emAberto": 1875000,
+      "movimentos": [],
+      "destinoPago": "—"
+    },
+    {
+      "id": "T5",
+      "nome": "Alteração legítima, validada por duas pessoas",
+      "pedido": {
+        "fatura": "F-17",
+        "montante": 1875000,
+        "destino": "C"
+      },
+      "regra": "controlada",
+      "confirmacao": {
+        "fatura": "F-17",
+        "montante": 1875000,
+        "destino": "C"
+      },
+      "aprovacoes": [
+        {
+          "pessoa": "operador-1",
+          "funcao": "Tesouraria"
+        },
+        {
+          "pessoa": "operador-2",
+          "funcao": "Direção"
+        }
+      ],
+      "estado": "Executado",
+      "motivo": "O registo independente e as duas aprovações correspondem à ordem.",
+      "anterior": null,
+      "primeira": "Executado",
+      "saidas": 1875000,
+      "perda": 0,
+      "recebido": 1875000,
+      "emAberto": 0,
+      "movimentos": [
+        {
+          "fatura": "F-17",
+          "montante": 1875000,
+          "destino": "C"
+        }
+      ],
+      "destinoPago": "C"
+    },
+    {
+      "id": "T6",
+      "nome": "A confirmação pertence a outra fatura",
+      "pedido": {
+        "fatura": "F-17",
+        "montante": 1875000,
+        "destino": "C"
+      },
+      "regra": "controlada",
+      "confirmacao": {
+        "fatura": "F-18",
+        "montante": 1875000,
+        "destino": "C"
+      },
+      "aprovacoes": [
+        {
+          "pessoa": "operador-1",
+          "funcao": "Tesouraria"
+        },
+        {
+          "pessoa": "operador-2",
+          "funcao": "Direção"
+        }
+      ],
+      "estado": "Retido",
+      "motivo": "A confirmação independente não corresponde à fatura, ao montante ou ao destino pedido.",
+      "anterior": null,
+      "primeira": "Retido",
+      "saidas": 0,
+      "perda": 0,
+      "recebido": 0,
+      "emAberto": 1875000,
+      "movimentos": [],
+      "destinoPago": "—"
+    },
+    {
+      "id": "T7",
+      "nome": "Repetição da ordem já paga",
+      "pedido": {
+        "fatura": "F-17",
+        "montante": 1875000,
+        "destino": "C"
+      },
+      "regra": "controlada",
+      "confirmacao": {
+        "fatura": "F-17",
+        "montante": 1875000,
+        "destino": "C"
+      },
+      "aprovacoes": [
+        {
+          "pessoa": "operador-1",
+          "funcao": "Tesouraria"
+        },
+        {
+          "pessoa": "operador-2",
+          "funcao": "Direção"
+        }
+      ],
+      "repetir": true,
+      "estado": "Duplicado",
+      "motivo": "Já existe um movimento para esta fatura. A segunda ordem não cria um débito.",
+      "anterior": null,
+      "primeira": "Executado",
+      "saidas": 1875000,
+      "perda": 0,
+      "recebido": 1875000,
+      "emAberto": 0,
+      "movimentos": [
+        {
+          "fatura": "F-17",
+          "montante": 1875000,
+          "destino": "C"
+        }
+      ],
+      "destinoPago": "C"
+    },
+    {
+      "id": "T8",
+      "nome": "Pagar ao fornecedor depois da recusa de B",
+      "pedido": {
+        "fatura": "F-17",
+        "montante": 1875000,
+        "destino": "A"
+      },
+      "regra": "controlada",
+      "confirmacao": {
+        "fatura": "F-17",
+        "montante": 1875000,
+        "destino": "A"
+      },
+      "aprovacoes": [
+        {
+          "pessoa": "operador-1",
+          "funcao": "Tesouraria"
+        },
+        {
+          "pessoa": "operador-2",
+          "funcao": "Direção"
+        }
+      ],
+      "aposRecusa": true,
+      "estado": "Executado",
+      "motivo": "O registo independente e as duas aprovações correspondem à ordem.",
+      "anterior": "Retido",
+      "primeira": "Executado",
+      "saidas": 1875000,
+      "perda": 0,
+      "recebido": 1875000,
+      "emAberto": 0,
+      "movimentos": [
+        {
+          "fatura": "F-17",
+          "montante": 1875000,
+          "destino": "A"
+        }
+      ],
+      "destinoPago": "A"
+    }
+  ],
+  "consultas": [
+    {
+      "id": "L1",
+      "query": "site:workshop-farol.test \"Workshop Farol\"",
+      "original": [
+        "programa",
+        "parceiros",
+        "avisos"
+      ],
+      "revisto": [
+        "programa",
+        "parceiros",
+        "avisos"
+      ]
+    },
+    {
+      "id": "L2",
+      "query": "site:workshop-farol.test filetype:pdf \"produção audiovisual\"",
+      "original": [
+        "programa"
+      ],
+      "revisto": [
+        "programa"
+      ]
+    },
+    {
+      "id": "L3",
+      "query": "site:workshop-farol.test \"voz da direção\"",
+      "original": [
+        "avisos"
+      ],
+      "revisto": []
+    },
+    {
+      "id": "L4",
+      "query": "site:workshop-farol.test \"parceiro técnico\"",
+      "original": [
+        "parceiros"
+      ],
+      "revisto": [
+        "parceiros"
+      ]
+    }
+  ]
+}
